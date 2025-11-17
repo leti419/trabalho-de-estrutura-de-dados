@@ -1,0 +1,126 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// funcao para imprimir o vetor 
+void imprimirVetor(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+// copiar um vetor 
+void copiarVetor(int origem[], int destino[], int n) {
+    for (int i = 0; i < n; i++) {
+        destino[i] = origem[i];
+    }
+}
+
+// bubble sort 
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // troca os elementos
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// selection sort 
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        // encontra o menor elemento 
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        // muda a posicao atual 
+        if (min_idx != i) {
+            int temp = arr[i];
+            arr[i] = arr[min_idx];
+            arr[min_idx] = temp;
+        }
+    }
+}
+
+// insertion sort 
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int chave = arr[i];
+        int j = i - 1;
+        
+        // coloca os elementos maiores para frente 
+        while (j >= 0 && arr[j] > chave) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = chave;
+    }
+}
+
+int main() {
+    int n;
+    
+    printf("Algoritmos de Ordenacao\n\n");
+    printf("Quantos numeros para ordenar? (apenas numeros) ");
+    scanf("%d", &n);
+    
+    int *original = (int *)malloc(n * sizeof(int));
+    int *arr = (int *)malloc(n * sizeof(int));
+    
+    // escolha para o usuario para gerar numeros aleatorios ou digitar manualmente cada um
+    printf("\n1 - Gerar aleatorios\n");
+    printf("2 - Digitar manualmente\n");
+    printf("Escolha: ");
+    int escolha;
+    scanf("%d", &escolha);
+    
+    if (escolha == 1) {
+        srand(time(NULL));
+        for (int i = 0; i < n; i++) {
+            original[i] = rand() % 100;
+        }
+    } else {
+        printf("\nDigite os %d numeros:\n", n);
+        for (int i = 0; i < n; i++) {
+            printf("Numero %d: ", i + 1);
+            scanf("%d", &original[i]);
+        }
+    }
+    
+    printf("\nVetor original: ");
+    imprimirVetor(original, n);
+    
+    // retorna o algoritmo de ordenacao bubble sort  
+    printf("\nBubble\n");
+    copiarVetor(original, arr, n);
+    bubbleSort(arr, n);
+    printf("Resultado: ");
+    imprimirVetor(arr, n);
+    
+    // retorna o algotimo de ordenacao selection sort 
+    printf("\nSelection\n");
+    copiarVetor(original, arr, n);
+    selectionSort(arr, n);
+    printf("Resultado: ");
+    imprimirVetor(arr, n);
+    
+    // retorna o algotimo de ordenacao insertion sort 
+    printf("\nInsertion\n");
+    copiarVetor(original, arr, n);
+    insertionSort(arr, n);
+    printf("Resultado: ");
+    imprimirVetor(arr, n);
+    
+    free(original);
+    free(arr);
+    
+    return 0;
+}
